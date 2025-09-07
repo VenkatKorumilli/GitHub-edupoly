@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+      *{
+    font-family: Arial, Helvetica, sans-serif;
+      }
+     .header{
+        background-color: rgb(49, 49, 65);
+        border-bottom: 1px solid white;
+      display: flex;   
+      justify-content: space-around;
+      position: sticky;
+      flex-wrap: wrap;
+     }
+     .logo{
+     display: flex;
+     margin-left: 5px;
+     align-items: center;   
+     
+     }  
+     .logo i{ 
+        color: white;
+        display: flex; 
+      font-size: 35px;  
+     }
+     .logo ul{
+        display: flex;
+        list-style: none;
+        margin-left: -35px;
+     }
+     .logo ul li{
+        color: white;
+       padding: 10px;   
+     }
+     .search{
+        margin-right: 5px;
+        display: flex;
+        align-items: center;
+     }
+     input{
+    display: flex;
+    width: 250px;
+    height: 35px;
+    margin: 10px;
+    background-color: rgb(49, 49, 65);
+    border-color: white;
+    border-radius: 5px;
+    color: white;
+    font-size: 15px;
+    padding-left: 5px;
+     }
+     input::placeholder{
+     color: white;
+     }
+     .logo img{
+     display: flex;
+     }
+     .logo li a{
+     text-decoration: none;
+     color: gray;
+     }
+    </style>
+</head>
+<body style="background-color: rgb(49, 49, 65);">
+<div class="header">
+    <div class="logo">
+    <i class="bi bi-bootstrap-fill"></i>
+    <ul>
+        <li><a href="#">Overview</a></li>
+        <li>Inventory</li>
+        <li>Customers</li>
+        <li>Products</li>
+    </ul>
+    </div>
+    <div class="search">
+    <input type="text" placeholder="Search...">
+    <img src="https://avatars.githubusercontent.com/u/98681?v=4" height="40px" style="border-radius: 25px; margin: 3px;"> 
+    <i style="color: white;font-size: 12px;" class="bi bi-caret-down-fill"></i>   
+    </div>
+</div>    
+</body>
+</html>

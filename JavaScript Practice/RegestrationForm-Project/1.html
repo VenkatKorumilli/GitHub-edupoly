@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="font-family: Arial, Helvetica, sans-serif">
+    <div style="display: flex; justify-content: center">
+      <form name="regForm" onsubmit="abc(event)" id="d2">
+        First Name :
+        <input type="text" name="firstname" value="Venkat" /><br /><br />
+        Last Name :
+        <input type="text" name="lastname" value="Korumilli" /><br /><br />
+        Mobile Number :
+        <input
+          type="number"
+          name="phonenumber"
+          value="9908166547"
+        /><br /><br />
+        Email :
+        <input
+          type="email"
+          name="EmailId"
+          value="venkat.korumilli27@gmail.com"
+        /><br /><br />
+        Gender : <input type="radio" name="gender" value="male" />Male
+        <input type="radio" name="gender" value="female" />Female<br /><br />
+        Place :
+        <select name="place">
+          <option selected disabled>Select the Place</option>
+          <option>Hyderabad</option>
+          <option>Bangalore</option>
+          <option>Mumbai</option>
+          <option>Kakinada</option></select
+        ><br /><br />
+        Technologies :
+        <input type="checkbox" name="tech" value="ReactJs" />ReactJs
+        <input type="checkbox" name="tech" value="NodeJs" />NodeJs
+        <input type="checkbox" name="tech" value="VueJs" />VueJs
+        <input type="checkbox" name="tech" value="HTML" />HTML
+        <input type="checkbox" name="tech" value="CSS" />CSS
+        <input
+          type="checkbox"
+          name="tech"
+          value="JavaScript"
+        />JavaScript<br /><br />
+        <button id="d3">Submit</button>
+        <button id="d4" type="button" style="display: none" onclick="update()">
+          Update
+        </button>
+      </form>
+    </div>
+    <br /><br />
+    <div style="display: flex; justify-content: center">
+      <table border="2">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Mobile Number</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Place</th>
+            <th>Tech Stack</th>
+            <th colspan="2">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="d1"></tbody>
+      </table>
+    </div>
+    <script>
+      var students = [];
+      var userDetails = {};
+      var editIndex;
+      function abc(e) {
+        e.preventDefault();
+
+        var myform = new FormData(e.target);
+
+        for (var k of myform.entries()) {
+          userDetails.firstname = myform.get("firstname");
+          userDetails.lastname = myform.get("lastname");
+          userDetails.phonenumber = myform.get("phonenumber");
+          userDetails.EmailId = myform.get("EmailId");
+          userDetails.gender = myform.get("gender");
+          userDetails.place = myform.get("place");
+          userDetails.tech = myform.getAll("tech");
+        }
+
+        students.push(userDetails);
+
+        genTable(myform);
+
+        e.target.reset();
+      }
+
+      function genTable() {
+        document.getElementById("d1").innerHTML = "";
+
+        students.forEach(function (el, i) {
+          var ntr = document.createElement("tr");
+          var ntd = document.createElement("td");
+          ntd.innerHTML = el.firstname;
+
+          ntr.appendChild(ntd);
+          var ltd = document.createElement("td");
+          ltd.innerHTML = el.lastname;
+          ntr.appendChild(ltd);
+          var numtd = document.createElement("td");
+          numtd.innerHTML = el.phonenumber;
+          ntr.appendChild(numtd);
+          var etd = document.createElement("td");
+          etd.innerHTML = el.EmailId;
+          ntr.appendChild(etd);
+          var gtd = document.createElement("td");
+          gtd.innerHTML = el.gender;
+          ntr.appendChild(gtd);
+          var ptd = document.createElement("td");
+          ptd.innerHTML = el.place;
+          ntr.appendChild(ptd);
+          var tetd = document.createElement("td");
+          tetd.innerHTML = el.tech;
+          ntr.appendChild(tetd);
+          var editTd = document.createElement("td");
+          var edit = document.createElement("button");
+          edit.innerHTML = "Edit";
+          edit.type = "button";
+          edit.onclick = function (e) {
+            document.regForm.firstname.value = userDetails.firstname;
+            document.regForm.lastname.value = userDetails.lastname;
+            document.regForm.phonenumber.value = userDetails.phonenumber;
+            document.regForm.EmailId.value = userDetails.EmailId;
+            document.regForm.gender.value = userDetails.gender;
+            document.regForm.place.value = userDetails.place;
+            document.getElementsByName("tech").forEach(function (el) {
+              userDetails.tech.forEach(function (ele) {
+                if (el.value == ele) {
+                  el.checked = true;
+                }
+              });
+            });
+            editIndex = i;
+            document.getElementById("d4").style.display = "block";
+            document.getElementById("d3").style.display = "none";
+            console.log(editIndex, i);
+          };
+          editTd.appendChild(edit);
+          ntr.appendChild(editTd);
+
+          var deleteTr = document.createElement("td");
+          deleteTd = document.createElement("button");
+          deleteTd.innerHTML = "Delete";
+          deleteTd.onclick = function (event) {
+            students.splice(i, 1);
+            genTable();
+          };
+
+          deleteTr.appendChild(deleteTd);
+          ntr.appendChild(deleteTr);
+
+          document.getElementById("d1").appendChild(ntr);
+        });
+      }
+
+      genTable();
+
+      function update() {
+        userDetails.firstname = document.regForm.firstname.value;
+        userDetails.lastname = document.regForm.lastname.value;
+        userDetails.phonenumber = document.regForm.phonenumber.value;
+        userDetails.EmailId = document.regForm.EmailId.value;
+        userDetails.gender = document.regForm.gender.value;
+        userDetails.place = document.regForm.place.value;
+        // userDetails.tech = [];
+        // document.getElementsByName("tech").forEach(function (el) {
+        //   if (el.checked) {
+        //     // el.checked = true;
+        //     userDetails["tech"].push(el.value);
+        //   }
+        //   console.log("fff", userDetails);
+        // });
+
+        students[editIndex] = {...userDetails};
+        document.getElementById("d4").style.display = "none";
+        document.getElementById("d3").style.display = "block";
+            
+        
+        genTable();
+       
+        console.log(students[editIndex]);
+      }
+
+       
+    </script>
+  </body>
+</html>

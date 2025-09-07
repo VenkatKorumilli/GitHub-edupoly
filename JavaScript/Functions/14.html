@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a function which can to display the reverse of a given number</title>
+</head>
+<body>
+<script>
+function reverse(a){
+var rev = 0;
+var r;
+while(a!=0){
+r = a % 10;
+rev = (rev*10) + r
+a = parseInt(a/10);
+}
+return rev;
+}
+
+var a = +prompt();
+var res = reverse(a)
+console.log(res)
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: Arial;text-align: center;">
+<h1 style="color: red;">Like and Dislike Button</h1>
+<button onclick="abc()" style="width: 50px;height: 50px;font-size: 15px; background-color: lightgreen;">Like</button> <span style="margin-left: 10px;" id="d1"></span>
+<br>
+<br>
+<button onclick="dislike()" style="width: 80px;height: 50px;font-size: 15px; background-color: red;color: white;">Dislike</button> <span style="margin-left: 10px;" id="d2"></span>
+<script>
+    var c = 0
+    document.getElementById("d1").innerHTML=c;
+    document.getElementById("d2").innerHTML=c;
+function abc(){
+    document.getElementById("d1").innerHTML=c;
+    c=c+1;
+}
+
+function dislike(){
+    document.getElementById("d2").innerHTML=c;
+    c=c+1
+}
+</script>
+</body>
+</html>

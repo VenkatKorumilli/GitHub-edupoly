@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store the texts of each li element in an array.</title>
+</head>
+<body>
+<ul id="d1">
+<li>Apple</li>
+<li>Mango</li>
+<li>Orange</li>
+</ul>
+<script>
+var ar = [];
+var x = document.getElementsByTagName("li")
+for(var i = 0;i<=x.length-1;i++){
+ar.push(x[i].innerHTML)
+}
+console.log(ar)
+</script>
+</body>
+</html>

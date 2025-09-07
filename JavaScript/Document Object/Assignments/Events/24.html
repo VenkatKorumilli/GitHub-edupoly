@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div style="display: flex;justify-content: center;">first name : <input type="text"></div>
+<div style="display: flex;justify-content: center;" id="d1"><span>**The above field is mandatory</span><br><br></div>
+<div style="display: flex;justify-content: center;">last name : <input type="text"></div>
+<div style="display: flex;justify-content: center;">middle name : <input type="text"></div>
+<div style="display: flex;justify-content: center;"><button onclick="abc()">Update</button></div>
+<script>
+function abc(){
+document.getElementById("d1").innerHTML=""
+}
+</script>
+</body>
+</html>

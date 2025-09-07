@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="font-family: Arial; background-color: rgb(229, 229, 192)">
+    <div>
+      <form onsubmit="add(event)">
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Name : &nbsp;<input type="text" name="fullname" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Number : &nbsp;<input type="text" name="number" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Email : &nbsp;<input type="text" name="email" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          URL : &nbsp;<input type="text" name="url" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+          "
+        >
+          <button
+            id="d2"
+            style="
+              height: 23px;
+              width: 240px;
+              font-weight: bold;
+              color: white;
+              background-color: rgb(28, 117, 235);
+            "
+          >
+            Add Contact
+          </button>
+        </div>
+
+        <div id="d1" style="text-align: center"></div>
+      </form>
+    </div>
+    <script>
+      function add(e) {
+        e.preventDefault();
+
+        var myform = new FormData(e.target);
+
+        // var keys = {}
+
+        // for(var k of myform.keys()){
+        // keys[k] = ""
+        // }
+
+        // for(var k in keys){
+        // console.log(myform.getAll('k'))
+        // }
+
+        var card = document.createElement("div");
+        card.style.width = "200px";
+        card.style.height = "200px";
+        card.style.border = "2px solid black";
+        card.style.marginBottom = "10px";
+
+        var image = document.createElement("img");
+        image.src = myform.get("url");
+        image.style.width = "50px";
+        image.style.height = "50px";
+        image.style.borderRadius = "25px";
+        card.appendChild(image);
+
+        var keyName = document.createElement("h5");
+        keyName.innerHTML = "Name : ";
+        keyName.style.color = "red";
+        var cname = document.createElement("span");
+        cname.innerHTML = myform.get("fullname");
+        keyName.appendChild(cname);
+        card.appendChild(keyName);
+
+        var keyNumber = document.createElement("h5");
+        keyNumber.innerHTML = "Number : ";
+        keyNumber.style.color = "red";
+        var cnumber = document.createElement("span");
+        cnumber.innerHTML = myform.get("number");
+        keyNumber.appendChild(cnumber);
+        card.appendChild(keyNumber);
+
+        var keyEmail = document.createElement("h5");
+        keyEmail.innerHTML = "Email : ";
+        keyEmail.style.color = "red";
+        var cEmail = document.createElement("span");
+        cEmail.innerHTML = myform.get("email");
+        keyEmail.appendChild(cEmail);
+        card.appendChild(keyEmail);
+
+        var edit = document.createElement("button");
+        edit.innerHTML = "Edit";
+        edit.onclick = function () {
+          console.log("fgh");
+        };
+        card.appendChild(edit);
+
+        document.getElementById("d1").appendChild(card);
+      }
+    </script>
+  </body>
+</html>

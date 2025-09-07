@@ -1,0 +1,39 @@
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Document</title>
+    </head>
+    <body onclick="abc()">
+      <div
+        id="d1"
+        style="width: 800px; height: 500px; border: 2px solid black; margin: auto"
+      ></div>
+      <script>
+           
+        var c = 0;
+        var ar = [
+          "https://img.freepik.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMOiNrCs5fIGeRBuWhFAtmETdBV2rfucUQXA&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgolBdeaXdt7hZ4G28YiA8shOCg4jkBg08uA&s",
+          "https://img.freepik.com/free-photo/morskie-oko-tatry_1204-510.jpg",
+        ];
+  
+        var image = document.createElement("img")
+        image.style.width = "100%"
+        image.style.height = "100%"
+        function abc(){
+        image.src = ar[c]
+        c = (c + 1);
+        if(c>=ar.length){
+        c=0;
+        }
+       
+      }
+      document.getElementById("d1").appendChild(image) 
+      
+
+      </script>
+    </body>
+  </html>

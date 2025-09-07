@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Write a function which can check a given number is armstrong number or not
+    </title>
+  </head>
+  <body>
+    <script>
+      function armstrong(a) {
+        var temp = a;
+        var r = 1,
+          temp1 = a;
+        var sum = 0;
+        while (a != 0) {
+          while (temp1 > 0) {
+            console.log("temp1", r);
+
+            r = r * (a % 10);
+            temp1 = parseInt(temp1 / 10);
+          }
+          //   r = a % 10;
+          sum = sum + r;
+          a = parseInt(a / 10);
+          temp1 = a;
+        }
+        if (temp == sum) {
+          return temp + " is an Armstrong Number";
+        } else {
+          return temp + " is not an Armstrong Number";
+        }
+      }
+
+      var a = +prompt();
+      var res = armstrong(a);
+      console.log(res);
+    </script>
+  </body>
+</html>

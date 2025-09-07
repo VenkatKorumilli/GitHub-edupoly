@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     .courses button{
+        width: 100px;
+        height: 35px;
+        cursor: pointer;
+     }
+     .courses .course-name {
+    display: none;
+    width: 100px;
+     }
+     .course-name a{
+      display: block;
+      padding: 5px; 
+      text-decoration: none;
+      color: black;
+
+     }   
+     .courses:hover .course-name{
+    display: block;
+    transition: 0.8s;
+    background-color: rgb(250, 249, 249);
+     }
+    </style>
+</head>
+<body>
+   
+  <div  class="courses">
+    <button>Courses</button>
+  <div class="course-name">
+    <a href="#">ReactJs</a>
+    <a href="#">Angular</a>
+    <a href="#">NodeJs</a>
+    <a href="#">ExpressJs</a>
+   </div>
+  </div>
+</body>
+</html>

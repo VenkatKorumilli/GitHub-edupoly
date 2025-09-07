@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+ var marks = {
+              "maths" : 34,
+              "english" : 56,
+              "science": 32,
+              "hindi" : 75,
+              "social science": 65
+             };
+
+
+var passed = true; 
+for(var k in marks){
+if(marks[k]<35){
+passed = false
+}
+}
+console.log(passed ? "Passed in all Subjects" : "Failed")
+
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form onsubmit="abc(event)" name="sform">
+        <input name="inp"/><br><br>
+        <input type="radio" name="gender" value="Male">Male
+        <input type="radio" name="gender" value="Female">Female
+        <input type="radio" name="gender" value="Others">Others
+        <br><br>
+        <input type="checkbox" name="tech" value="ReactJs">ReactJs
+        <input type="checkbox" name="tech" value="NodeJs">NodeJs
+        <input type="checkbox" name="tech" value="AngularJs">AngularJs
+        <input type="checkbox" name="tech" value="VueJs">VueJs
+        <br><br>
+        <button>Whats is the Value</button>
+    </form>
+   
+    <script>
+      function abc(e) {
+        e.preventDefault();
+        var a = document.sform.inp.value
+        console.log(a);
+        // var g = document.sform.gender.value
+        // console.log(g)
+         
+        g.forEach(function(el){
+        if(el.checked===true){
+        console.log(el.value)
+        }
+        })
+    
+        var c = document.getElementsByName('tech')
+        c.forEach(function(el){
+        if(el.checked){
+        console.log(el.value)
+        }
+        })
+    
+    
+
+    }
+    </script>
+  </body>
+</html>

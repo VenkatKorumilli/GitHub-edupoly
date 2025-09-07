@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div id="d1"></div>
+<script>
+var ar = ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqh_Q8bARmZFnpApcAno0iIFn_0OF8CsDfWw&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3wepiLIIgT_2Z0234b4fgZvgasTaIwiGwEg&s",
+          "https://images.news18.com/ibnlive/uploads/2024/04/untitled-design-5-2024-04-dcc748797617890205f69eac9d7a2cce.png",
+          "https://media.assettype.com/filmcompanion/2024-05/37eec800-4e66-4e46-abd6-50bee5ef778c/Mamitha_Baiju.png",
+          "https://images.ottplay.com/webstories/wp-content/uploads/2024/07/Mamitha-Baiju-in-Premalu.jpg"
+]
+
+ar.forEach(function(im){
+var nimg = document.createElement("img")
+nimg.src = im;
+nimg.style.width="200px"
+nimg.style.padding="20px"
+document.getElementById("d1").appendChild(nimg)
+})
+
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a function to return the number of digits in the given number</title>
+</head>
+<body>
+<script>
+function digits(a){
+var count = 0;
+while(a!=0){
+a = parseInt(a/10);
+count++;
+}
+return count;
+}
+ 
+var a = +prompt()
+var res = digits(a)
+console.log(res)
+
+
+</script>
+</body>
+</html>

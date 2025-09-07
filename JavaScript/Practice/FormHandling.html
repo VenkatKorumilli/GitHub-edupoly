@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="font-family: Arial; background-color: rgb(229, 229, 192)">
+    <div>
+      <form onsubmit="add(event)">
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Name : &nbsp;<input type="text" name="fullname" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Number : &nbsp;<input type="text" name="number" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          Email : &nbsp;<input type="text" name="email" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+            color: red;
+          "
+        >
+          URL : &nbsp;<input type="text" name="url" />
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            margin: 40px;
+            font-weight: bold;
+          "
+        >
+          <button
+            id="d2"
+            style="
+              height: 23px;
+              width: 240px;
+              font-weight: bold;
+              color: white;
+              background-color: rgb(28, 117, 235);
+            "
+          >
+            Add Contact
+          </button>
+        </div>
+
+        <div id="d1"></div>
+      </form>
+    </div>
+    <script>
+      function add(e) {
+        e.preventDefault();
+           
+        var myform = new FormData(e.target)
+        var keys = {}
+        
+        for(var k of myform.keys()){
+        keys[k] = ""
+        }
+    
+        //  for(var k in keys){
+        // console.log(myform.getAll(k))
+        //  }
+
+        // var card = document.createElement("div");
+        // card.style.width = "200px";
+        // card.style.minHeight = "200px";
+        // card.style.border = "2px solid red";
+        // card.style.marginLeft = "10px";
+        // card.style.padding = "px";
+        // card.style.textAlign = "center";
+        // card.style.marginBottom = "10px";
+        // card.style.backgroundColor = "yellow";
+
+        // var image = document.createElement("img");
+        // image.src = url;
+        // image.style.width = "50px";
+        // image.style.height = "50px";
+        // image.style.margin = "5px";
+        // image.style.borderRadius = "25px";
+        // card.appendChild(image);
+
+
+        var keyName = document.createElement("h5")
+        keyName.innerHTML = keys[k]
+       
+        var cname = document.createElement("h5")
+        cname.innerHTML = myform.get('fullname')
+    }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<table border="2">
+<thead>
+    <tr>
+        <th>Name</th>
+        <th>Place</th>
+        <th>Gender</th>
+    </tr>
+</thead>
+<tbody id="d1">
+
+</tbody>
+</table>
+<script>
+
+var employees = [
+{
+name : "Venkat",
+place : "Kakinada",
+gender : "Male"
+},
+{
+name : "Virat",
+place : "Delhi",
+gender : "Male"
+},
+{
+name : "Rohit Sharma",
+place : "Mumbai",
+gender : "Male"
+},
+{
+name : "Hardik",
+place : "Gujarat",
+gender : "Male"
+},
+]
+
+
+function genTable(){
+document.getElementById("d1").innerHTML=""
+employees.forEach(function(emp,i){
+var ntr = document.createElement("tr")
+ntd = document.createElement("td")
+ntd.innerHTML = emp.name;
+ntr.appendChild(ntd)
+ntp = document.createElement("td")
+ntp.innerHTML = emp.place;
+ntr.appendChild(ntp)
+ntg = document.createElement("td")
+ntg.innerHTML = emp.gender;
+ntr.appendChild(ntg)
+
+deleteTd = document.createElement("td")
+deleteBtn = document.createElement("button")
+deleteBtn.innerHTML = "Delete"
+
+deleteTd.onclick = function(e){
+employees.splice(i,1)
+genTable()
+}
+deleteTd.appendChild(deleteBtn)
+
+ntr.appendChild(deleteTd)
+
+document.getElementById("d1").appendChild(ntr)
+
+})
+
+}
+
+genTable();
+
+
+</script>
+</body>
+</html>

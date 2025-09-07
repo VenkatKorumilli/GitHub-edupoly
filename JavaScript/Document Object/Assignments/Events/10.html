@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1 style="color: red;text-align: center;">Change background color using toggle button</h1>
+<div style="display: flex;justify-content: center;"><div id="d1" style="width: 200px;height: 200px;border: 2px solid black;"></div></div>
+<br>
+<div style="display: flex;justify-content: center;" ><button id="d2" onclick="toggle()">Toggle</button></div>
+<script>
+var isYellow = false
+function toggle(){
+if(isYellow){
+document.getElementById("d1").style.backgroundColor=""
+}
+else{
+document.getElementById("d1").style.backgroundColor="yellow"
+}
+isYellow = !isYellow    
+}
+
+
+</script>
+</body>
+</html>

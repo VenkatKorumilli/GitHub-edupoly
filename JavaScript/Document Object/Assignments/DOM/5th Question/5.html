@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take an array of objects and create a table form it.</title>
+</head>
+<body>
+<table border="2">
+<thead>
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Gender</th>
+    <th>Salary</th>
+    <th>City</th>
+</tr>
+</thead>
+<tbody id="d1">
+</tbody>
+</table>
+<script>
+var employees = [
+    {
+    "name" : "praveen",
+     "age" : "36",
+     "gender" : "male",
+     "city" : "hyd",
+     "salary" : "10000"
+    },
+    {
+    "name" : "srikanth",
+     "age" : "32",
+     "gender" : "male",
+     "city" : "bnglr",
+     "salary" : "20000"
+    },
+    {
+    "name" : "pradeep",
+     "age" : "21",
+     "gender" : "male",
+     "city" : "hyd",
+     "salary" : "25000"
+    },
+    {
+    "name" : "mounika",
+     "age" : "20",
+     "gender" : "female",
+     "city" : "nalgonda",
+     "salary" : "30000"
+    },
+    {
+    "name" : "nikhil",
+     "age" : "22",
+     "gender" : "male",
+     "city" : "guntur",
+     "salary" : "2000"
+    },
+    {
+    "name" : "riya",
+     "age" : "14",
+     "gender" : "female",
+     "city" : "indore",
+     "salary" : "40000"
+    }
+] 
+
+employees.forEach(function(emp){
+var ntr = document.createElement("tr")
+var ntd = document.createElement("td")
+ntd.innerHTML=emp.name
+var atd = document.createElement("td")
+atd.innerHTML=emp.age
+var gtd = document.createElement("td")
+gtd.innerHTML=emp.gender
+var ctd = document.createElement("td")
+ctd.innerHTML=emp.city
+var std = document.createElement("td")
+std.innerHTML=emp.salary
+
+ntr.appendChild(ntd)
+ntr.appendChild(atd)
+ntr.appendChild(gtd)
+ntr.appendChild(ctd)
+ntr.appendChild(std)
+
+document.getElementById("d1").appendChild(ntr)
+})
+
+</script>
+</body>
+</html>

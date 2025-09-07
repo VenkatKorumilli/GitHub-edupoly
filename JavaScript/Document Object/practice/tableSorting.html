@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<table border="2">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th onclick="sort('age')">Age</th>
+            <th>Gender</th>
+            <th>Place</th>
+            <th>Phone Number</th>
+            <th>Email ID</th>
+        </tr>
+    </thead>
+    <tbody id="d1">
+
+    </tbody>
+</table>
+<script>
+var employees = [
+  {
+    "firstName": "Priya",
+    "lastName": "Sharma",
+    "age": 32,
+    "gender": "Female",
+    "place": "Hyderabad",
+    "phoneNumber": "9876543210",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Rahul",
+    "lastName": "Verma",
+    "age": 28,
+    "gender": "Male",
+    "place": "Bangalore",
+    "phoneNumber": "8765432109",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Sneha",
+    "lastName": "Reddy",
+    "age": 25,
+    "gender": "Female",
+    "place": "Chennai",
+    "phoneNumber": "7654321098",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Karthik",
+    "lastName": "Kumar",
+    "age": 40,
+    "gender": "Male",
+    "place": "Mumbai",
+    "phoneNumber": "6543210987",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Anjali",
+    "lastName": "Patel",
+    "age": 35,
+    "gender": "Female",
+    "place": "Delhi",
+    "phoneNumber": "5432109876",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Vikram",
+    "lastName": "Singh",
+    "age": 29,
+    "gender": "Male",
+    "place": "Kolkata",
+    "phoneNumber": "9012345678",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Deepa",
+    "lastName": "Nair",
+    "age": 27,
+    "gender": "Female",
+    "place": "Kochi",
+    "phoneNumber": "8023456789",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Rohan",
+    "lastName": "Gupta",
+    "age": 31,
+    "gender": "Male",
+    "place": "Pune",
+    "phoneNumber": "7034567890",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Lakshmi",
+    "lastName": "Menon",
+    "age": 38,
+    "gender": "Female",
+    "place": "Thiruvananthapuram",
+    "phoneNumber": "6045678901",
+    "emailId": "[email address removed]"
+  },
+  {
+    "firstName": "Arvind",
+    "lastName": "Yadav",
+    "age": 26,
+    "gender": "Male",
+    "place": "Ahmedabad",
+    "phoneNumber": "5067890123",
+    "emailId": "[email address removed]"
+  }
+]
+
+function tableDetails(){
+    employees.forEach(function(emp){
+ntr = document.createElement("tr")
+ftd = document.createElement("td")
+ftd.innerHTML=emp.firstName
+ltd = document.createElement("td")
+ltd.innerHTML=emp.lastName
+atd = document.createElement("td")
+atd.innerHTML=emp.age
+gtd = document.createElement("td")
+gtd.innerHTML=emp.gender
+ptd = document.createElement("td")
+ptd.innerHTML=emp.place
+phtd = document.createElement("td")
+phtd.innerHTML=emp.phoneNumber
+etd = document.createElement("td")
+etd.innerHTML=emp.emailId
+
+ntr.appendChild(ftd)
+ntr.appendChild(ltd)
+ntr.appendChild(atd)
+ntr.appendChild(gtd)
+ntr.appendChild(ptd)
+ntr.appendChild(phtd)
+ntr.appendChild(etd)
+
+document.getElementById("d1").appendChild(ntr)
+})
+tableDetails()
+function sort(key){
+employees.sort(function(a,b){
+if(a[key]>b[key]){
+return 1
+}
+else{
+return -1;
+}
+})
+}
+
+
+tableDetails();
+
+}
+
+
+
+</script>
+</body>
+</html>

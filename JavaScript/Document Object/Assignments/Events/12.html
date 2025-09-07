@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="d1" style="display: flex; justify-content: center"></div>
+    <div style="display: flex;justify-content: center;"><img id="d2" style="width: 700px;"/></div>
+    <script>
+      var ar = [
+        "https://static.cricbuzz.com/a/img/v1/1080x608/i1/c619846/virat-scored-his-51st-odi-hundred.jpg",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRslfA88jeSP2QTKXXk1MvGRZwDoegk2Dao4Q&s",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz2Lh6HzxQNsq3yxfqADkNQXgQOXxe23NLGw&s",
+      ];
+
+      ar.forEach(function (h) {
+        var nimg = document.createElement("img");
+        nimg.src = h;
+        nimg.style.width = "400px";
+        nimg.style.margin = "10px";
+        nimg.onclick = function(){abc(event)};
+        document.getElementById("d1").appendChild(nimg);
+      });
+
+      // for(let i = 0;i<=ar.length-1;i++){
+      // var nimg = document.createElement("img")
+      // nimg.src=ar[i];
+      // nimg.style.width = "400px";
+      // nimg.style.margin = "10px";
+      // nimg.onclick = function(){abc(event,i)};
+      // document.getElementById("d1").appendChild(nimg)
+      // }
+
+      function abc(e,i) {
+        console.log(i);
+        document.getElementById("d2").src=e.target.currentSrc;
+      }
+    </script>
+  </body>
+</html>

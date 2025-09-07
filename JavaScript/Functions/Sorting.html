@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function merge(ar, br) {
+        var cr = [];
+        for (var i = 0; i <= ar.length - 1; i++) {
+          cr[i] = ar[i];
+        }
+        for (var j = 0; j <= br.length - 1; j++) {
+          cr[ar.length + j] = br[j];
+        }
+        return cr;
+      }
+
+      var ar = [10, 4, 56, 77, 25, 35, 89, 52, 55];
+      var br = [12, 34, 75, 88, 45];
+      var res = sort(ar);
+      console.log(res);
+    </script>
+  </body>
+</html>

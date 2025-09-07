@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Table Edit</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif;">
+
+<div style="display: flex; justify-content: center;">
+    <form name="regForm" onsubmit="abc(event)" id="d2">
+        First Name : <input type="text" name="firstname" required><br><br>
+        Last Name : <input type="text" name="lastname" required><br><br>
+        Mobile Number : <input type="number" name="phonenumber" required><br><br>
+        Email : <input type="email" name="EmailId" required><br><br>
+        Gender : 
+        <input type="radio" name="gender" value="male" required>Male
+        <input type="radio" name="gender" value="female" required>Female<br><br>
+        Place :
+        <select name="place" required>
+            <option selected disabled value="">Select the Place</option>
+            <option>Hyderabad</option>
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Kakinada</option>
+        </select><br><br>
+        Technologies :
+        <input type="checkbox" name="tech" value="ReactJs">ReactJs
+        <input type="checkbox" name="tech" value="NodeJs">NodeJs
+        <input type="checkbox" name="tech" value="VueJs">VueJs
+        <input type="checkbox" name="tech" value="HTML">HTML
+        <input type="checkbox" name="tech" value="CSS">CSS
+        <input type="checkbox" name="tech" value="JavaScript">JavaScript<br><br>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<br><br>
+
+<div style="display: flex; justify-content: center;">
+    <table border="2">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Mobile Number</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Place</th>
+                <th>Tech Stack</th>
+                <th colspan="2">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="d1">
+            <!-- Data rows will go here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+let currentEditRow = null;
+
+function abc(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+
+    const firstname = formData.get("firstname");
+    const lastname = formData.get("lastname");
+    const phonenumber = formData.get("phonenumber");
+    const email = formData.get("EmailId");
+    const gender = formData.get("gender");
+    const place = formData.get("place");
+    const techs = formData.getAll("tech").join(", ");
+
+    if (currentEditRow) {
+        // Update existing row
+        currentEditRow.cells[0].innerText = firstname;
+        currentEditRow.cells[1].innerText = lastname;
+        currentEditRow.cells[2].innerText = phonenumber;
+        currentEditRow.cells[3].innerText = email;
+        currentEditRow.cells[4].innerText = gender;
+        currentEditRow.cells[5].innerText = place;
+        currentEditRow.cells[6].innerText = techs;
+
+        currentEditRow = null;
+        form.reset();
+    } else {
+        // Create new row
+        const tr = document.createElement("tr");
+        const values = [firstname, lastname, phonenumber, email, gender, place, techs];
+
+        values.forEach(val => {
+            const td = document.createElement("td");
+            td.innerText = val;
+            tr.appendChild(td);
+        });
+
+        // Edit button
+        const editTd = document.createElement("td");
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.innerText = "Edit";
+        editBtn.onclick = function () {
+            currentEditRow = tr;
+
+            form.firstname.value = tr.cells[0].innerText;
+            form.lastname.value = tr.cells[1].innerText;
+            form.phonenumber.value = tr.cells[2].innerText;
+            form.EmailId.value = tr.cells[3].innerText;
+            const genderVal = tr.cells[4].innerText;
+            form.gender.value = genderVal;
+            form.place.value = tr.cells[5].innerText;
+
+            // Set checkbox states
+            const techValues = tr.cells[6].innerText.split(", ");
+            const checkboxes = form.querySelectorAll("input[name='tech']");
+            checkboxes.forEach(cb => {
+                cb.checked = techValues.includes(cb.value);
+            });
+        };
+        editTd.appendChild(editBtn);
+        tr.appendChild(editTd);
+
+        // Delete button
+        const deleteTd = document.createElement("td");
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.innerText = "Delete";
+        deleteBtn.onclick = function () {
+            if (currentEditRow === tr) {
+                currentEditRow = null;
+                form.reset();
+            }
+            tr.remove();
+        };
+        deleteTd.appendChild(deleteBtn);
+        tr.appendChild(deleteTd);
+
+        document.getElementById("d1").appendChild(tr);
+        form.reset();
+    }
+}
+</script>
+
+</body>
+</html>

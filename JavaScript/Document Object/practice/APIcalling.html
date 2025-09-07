@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <ul id="d1" class="d-flex flex-wrap justify-content-evenly"></ul>
+    <script>
+      var https = new XMLHttpRequest();
+
+      https.open("GET", "https://restcountries.com/v3.1/all");
+      //console.log(https.readyState)
+      https.send();
+
+      https.onloadend = function () {
+        var countries = JSON.parse(https.responseText);
+        countries.forEach(function (country) {
+          var nli = document.createElement("li");
+          var cname = document.createElement("b");
+          cname.innerHTML = country.name.common;
+          nli.appendChild(cname);
+          var flagImg = document.createElement("img")
+          flagImg.src = country.flags?.png
+          flagImg.style.width="200px"
+        
+
+         
+          nli.appendChild(flagImg)
+          nli.className="m-2 p-3 d-flex bg-dark text-light w-25"
+          document.getElementById("d1").appendChild(nli);
+        });
+      };
+    </script>
+  </body>
+</html>

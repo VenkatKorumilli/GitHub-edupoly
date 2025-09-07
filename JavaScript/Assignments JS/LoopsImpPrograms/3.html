@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a program to check a given number is armstrong number or not Ex:153 is an armstrong number</title>
+</head>
+<body>
+<script>
+var a = +prompt();
+var temp = a;
+var sum = 0;
+var r;
+while(a!=0){
+r = a%10;
+sum = sum + (r*r*r)
+a = parseInt(a/10)
+}
+if(sum==temp){
+console.log(temp+" is an Armstrong Number")
+}
+else{
+console.log(temp+" is not an Armstrong Number")
+}
+
+
+
+</script>
+</body>
+</html>

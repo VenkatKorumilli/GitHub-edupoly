@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form name="sform" onsubmit="abc(event)">
+      Enter the Name : <input type="text" name="name" /><br /><br />
+      Place of Birth : <input type="text" name="place" /><br /><br />
+      Gender : <input type="radio" name="gender" value="male" />Male
+      <input type="radio" name="gender" value="male" />Female<br /><br />
+      <button>Submit</button>
+
+    </form>
+    <br /><br />
+    <table border="2">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Place</th>
+          <th>Gender</th>
+        </tr>
+      </thead>
+      <tbody id="d1"></tbody>
+    </table>
+    <script>
+       function abc(e) {
+        e.preventDefault();
+        var ntr = document.createElement("tr")
+        var ntd = document.createElement("td")
+        ntd.innerHTML=document.sform.name.value
+        ntr.appendChild(ntd)
+        var ptd = document.createElement("td")
+        ptd.innerHTML=document.sform.place.value
+        ntr.appendChild(ptd)
+        var gtd = document.createElement("td")
+        gtd.innerHTML=document.sform.gender.value
+        ntr.appendChild(gtd) 
+        var DeleteTd = document.createElement("td")
+        var DeleteBtn = document.createElement("button")
+        DeleteTd.appendChild(DeleteBtn) 
+        DeleteBtn.innerHTML = "Delete";
+        DeleteBtn.onclick=function(event){
+        event.target.parentElement.parentElement.remove();
+        }
+        ntr.appendChild(DeleteTd)
+        document.getElementById("d1").appendChild(ntr) 
+      }
+
+
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <form>
+    <table border="1">
+        <tr>
+        <th colspan="2">Novell Services Login</th>
+        </tr>
+        <tr>
+            <td><label>Username:</label></td>
+            <td><input type="text"></td>
+        </tr>
+        <tr>
+            <td><label>Password</label></td>
+            <td><input type="password"></td>
+        </tr>
+        <tr>
+            <td><label>City of Employment</label></td>
+            <td><input type="text"></td>
+        </tr>
+        <tr>
+            <td><label>Webserver:</label></td>
+            <td>
+                <select>
+                    <option selected disabled>Choose a Server</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label>Please specify your role:</label></td>
+            <td><input type="radio" name="job">Admin<br>
+                <input type="radio" name="job">Engineer<br>
+                <input type="radio" name="job">Manager<br>
+                <input type="radio" name="job">Guest<br>
+            </td name="job">
+        </tr name="job">
+        <tr name="job">
+            <td><label>Single Sign-on to<br>the following</label></td>
+            <td><input type="checkbox">Mail<br>
+                <input type="checkbox">Payroll<br>
+                <input type="checkbox">Self-service<br></td>
+        </tr>
+        <tr style="text-align: center;">
+            <td colspan="2">
+            <button>Login</button>
+            <button>Reset</button>
+            </td>
+        </tr>
+    </table>
+    </form>
+</body>
+</html>

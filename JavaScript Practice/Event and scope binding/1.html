@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<ul id="d1">
+
+</ul>
+<script>
+var ar = ["Ana De Armas","Sydney Sweeney","Margot Robbie","Saoirse Ronan","Emma Watson"]
+
+
+
+ar.forEach(function(a,i){
+var nli = document.createElement("li");
+nli.innerHTML = a
+DeleteBtn = document.createElement("button")
+DeleteBtn.innerHTML = "Delete"
+nli.appendChild(DeleteBtn)
+DeleteBtn.onclick = function(e){
+e.target.parentElement.remove();
+}
+document.getElementById("d1").appendChild(nli)
+})
+
+
+
+
+
+</script>
+</body>
+</html>

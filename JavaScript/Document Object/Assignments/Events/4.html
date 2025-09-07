@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      id="d1"
+      style="border: 2px solid black; width: 250px; height: 120px"
+      onclick="abc()"
+    ></div>
+    <script>
+      var c = 1;
+      var ar = ["red", "green", "blue", "pink", "violet", "orange", "black"];
+      document.getElementById("d1").style.backgroundColor = ar[0];
+      function abc() {
+        document.getElementById("d1").style.backgroundColor = ar[c++];
+        if (c == ar.length+1) {
+          c = 0;
+          document.getElementById("d1").style.backgroundColor = ar[c++];
+        }
+      }
+    </script>
+  </body>
+</html> 

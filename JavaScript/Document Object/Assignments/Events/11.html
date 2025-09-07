@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background-color: rgb(228, 228, 192)">
+    <div style="display: flex; justify-content: center">
+      <div
+        id="d1"
+        style="width: 300px; height: 300px; background-color: white"
+      ></div>
+    </div>
+    <br />`
+    <div style="display: flex; justify-content: center">
+      <button
+        style="
+          color: black;
+          background-color: orange;
+          width: 50px;
+          height: 30px;
+          font-weight: bold;
+        "
+        onclick="on()"
+        id="d3"
+      >
+        ON
+      </button>
+    </div>
+    <script>
+      var isOn = false;
+      nimg = document.createElement("img");
+      nimg.src =
+        "https://www.shutterstock.com/shutterstock/videos/1077666470/thumb/5.jpg?ip=x480";
+      nimg.style.width = "300px";
+      nimg.style.height = "200px";
+      document.getElementById("d1").appendChild(nimg);
+      document.getElementById("d1").style.display="flex";
+      document.getElementById("d1").style.alignItems="center";
+      function on() {
+        if (isOn) {
+          document.getElementById("d3").innerHTML="OFF"
+          nimg.src =
+            "https://t4.ftcdn.net/jpg/01/66/86/29/360_F_166862953_6Vy6pir6kahx4x6B5c9saPbwQ6yqNAnK.jpg";
+        } else {
+          document.getElementById("d3").innerHTML="On"
+          nimg.src =
+            "https://www.shutterstock.com/shutterstock/videos/1077666470/thumb/5.jpg?ip=x480";
+        }
+        isOn = !isOn;
+      }
+    </script>
+  </body>
+</html>

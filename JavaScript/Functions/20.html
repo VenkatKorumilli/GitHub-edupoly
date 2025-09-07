@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Write a function that returns an array of all even numbers between 1 and
+      20.
+    </title>
+  </head>
+  <body>
+    <script>
+      function evenNumber(ar) {
+        var br = [],
+          c = 0;
+        for (var i = 0; i <= ar.length - 1; i++) {
+          if (ar[i] % 2 === 0) {
+            br[c] = ar[i];
+            c++;
+          }
+        }
+        return br;
+      }
+
+      var ar = [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      ];
+      var cr = evenNumber(ar);
+      console.log(cr);
+    </script>
+  </body>
+</html>

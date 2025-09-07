@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: Arial;">
+<div style="display: flex;justify-content: center;"><h1 style="color: red;">Image Carousel</h1></div>
+<div style="display: flex;justify-content: center;"><div style="border: 2px solid black;width: 400px;height: 400px;"><img id="d1" style="width: 100%;height: 100%;"></div></div>
+<br>
+<div style="display: flex;justify-content: center;width: 80%;margin: auto;">
+<div style="display: flex;justify-content: space-between;width:600px;">
+<button onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+</div>
+</div>
+<script>
+   var c = 0;
+   var ar = [
+          "https://img.freepik.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMOiNrCs5fIGeRBuWhFAtmETdBV2rfucUQXA&s",
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgolBdeaXdt7hZ4G28YiA8shOCg4jkBg08uA&s",
+          "https://img.freepik.com/free-photo/morskie-oko-tatry_1204-510.jpg",
+        ];
+        
+      document.getElementById("d1").src = ar[0]
+
+      function next(){
+            if(c>=ar.length){
+                c = 0
+            }
+            document.getElementById("d1").src = ar[c++]
+        }
+
+      function prev(){ 
+          if(c==0){
+              c = ar.length-1;
+          }
+            document.getElementById("d1").src = ar[c--]
+        }   
+        
+
+
+    
+
+</script>
+</body>
+</html>

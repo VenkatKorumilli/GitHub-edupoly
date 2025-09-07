@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+</head>
+
+<body>
+
+<table border="2" style="width: 100%;text-align: center;font-family: Arial;">
+    <thead>
+        <th>Countries</th>
+        <th>Capital</th>
+        <th>Flag</th>
+    </thead>
+    <tbody id="d1">
+
+    </tbody>
+</table>
+<script>
+
+var https = new XMLHttpRequest();
+
+https.open("GET","https://restcountries.com/v3.1/all")
+
+https.send();
+
+https.onloadend = function(){
+var countries = JSON.parse(https.responseText)
+countries.forEach(function(country){
+var ntr = document.createElement("tr")
+var ntd = document.createElement("td")
+var flagImg = document.createElement("img")
+ntd.innerHTML=country.name.common
+ntr.appendChild(ntd)
+var ntd = document.createElement("td")
+ntd.innerHTML=country.capital
+ntr.appendChild(ntd)
+var ntd = document.createElement("td")
+flagImg.src = country.flags?.png
+flagImg.style.width="200px"
+ntd.appendChild(flagImg)
+ntr.appendChild(ntd)
+
+document.getElementById("d1").appendChild(ntr)
+}) 
+}
+ 
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

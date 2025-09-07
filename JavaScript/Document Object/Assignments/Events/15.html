@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: Arial;">
+<h1 style="color: red;">Add Students</h1>
+<div style="display: flex;align-items: center;">
+    <input id="d1" style="width: 180px;height: 30px;">&nbsp;&nbsp;
+    <button onclick="abc()" style="width: 100px;height: 40px;font-size: 15px;">Add Student</button>
+</div>
+<ul id="d2">
+
+</ul>
+<script>
+function abc(){
+var input = document.getElementById("d1").value;
+var nli = document.createElement("li")
+nli.innerHTML = input
+document.getElementById("d2").appendChild(nli)
+
+}
+
+
+</script>
+</body>
+</html>

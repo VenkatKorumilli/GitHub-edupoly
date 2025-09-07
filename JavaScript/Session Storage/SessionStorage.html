@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1>Counter : <span id="d1">0</span></h1>
+<button onclick="inc()">Increment</button>
+<button onclick="dec()">Decrement</button>
+
+
+<script>
+var counter = 0;
+if(window.sessionStorage.getItem('counter')){
+counter = window.sessionStorage.getItem('counter')
+}
+else{
+counter = 0;
+}
+document.getElementById("d1").innerHTML=counter;
+
+function inc(){
+counter++;
+document.getElementById("d1").innerHTML=counter;
+window.sessionStorage.setItem('counter',counter)
+}
+
+function dec(){
+counter--;
+document.getElementById("d1").innerHTML=counter;
+window.sessionStorage.setItem('counter',counter)
+}
+
+</script>
+</body>
+</html>

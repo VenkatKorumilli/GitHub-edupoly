@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+var a = 154256;
+var rev = 0
+var r;
+while(a>0){
+  r = a%10;
+  rev = (rev*10) + r;
+  a = parseInt(a/10); 
+  if(r%2===0){
+   console.log(r);
+  }
+}
+
+</script>    
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1 style="color: red;text-align: center;">Change button background color on click</h1>
+<div style="text-align: center;">
+    <button id="d1" onclick="abc(event)" style="border: 1px solid black;">White</button>
+</div>
+<script>
+
+function abc(e){
+if(e.target.innerHTML==="White"){
+e.target.innerHTML="Green"
+e.target.style.color="white"
+e.target.style.backgroundColor="green"
+}
+else{
+e.target.innerHTML="White"
+e.target.style.color="black"
+e.target.style.backgroundColor="white"
+}
+
+
+
+
+
+
+
+//e.target.innerHTML.style.backgroundColor=""
+}
+
+
+</script>
+</body>
+</html>

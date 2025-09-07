@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var a = +prompt();
+      var b = +prompt();
+      var c = a - b;
+      function factorial(n) {
+        var fact = 1;
+        for (var i = n; i >= 1; i--) {  
+          fact = fact * i;
+        }
+        return fact;
+      }
+
+      console.log("Factorial of a = " + factorial(a));
+      console.log("Factorial of b = " + factorial(b));
+      console.log("Factorial of c = " + factorial(c));
+      console.log("ncr = "+factorial(a)/(factorial(b)*factorial(c)))
+
+      // document.write("Factorial of a = "+factorial(a)+("<br>"))
+      // document.write("Factorial of b = "+factorial(b)+("<br>"))
+      // document.write("Factorial of c = "+factorial(c)+("<br>"))
+      // document.write("ncr = "+factorial(a)/factorial(b)*(factorial (c)));
+    </script>
+  </body>
+</html>

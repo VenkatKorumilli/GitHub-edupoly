@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take an array of numbers and create a list from it.</title>
+</head>
+<body>
+<ul id="d1"></ul>
+<script>
+var ar = [11,12,13,14,15,16,17]
+
+ar.forEach(function(a){
+var nli = document.createElement("li")
+nli.innerHTML=a;
+document.getElementById("d1").appendChild(nli)
+})
+
+</script>
+</body>
+</html>

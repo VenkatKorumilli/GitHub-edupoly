@@ -1,0 +1,156 @@
+  <!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Document</title>
+    </head>
+    <body style="font-family: Arial; background-color: rgb(229, 229, 192)">
+      <div>
+        <form onsubmit="abc(event)" name="sform">
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              margin: 40px;
+              font-weight: bold;
+              color: red;
+            "
+          >
+            Name : &nbsp;<input type="text" name="fullname" />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              margin: 40px;
+              font-weight: bold;
+              color: red;
+            "
+          >
+            Number : &nbsp;<input type="text" name="number" />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              margin: 40px;
+              font-weight: bold;
+              color: red;
+            "
+          >
+            Email : &nbsp;<input type="text" name="email" />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              margin: 40px;
+              font-weight: bold;
+              color: red;
+            "
+          >
+            URL : &nbsp;<input type="text" name="url" />
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              margin: 40px;
+              font-weight: bold;
+            "
+          >
+            <button
+              style="
+                height: 23px;
+                width: 240px;
+                font-weight: bold;
+                color: white;
+                background-color: rgb(28, 117, 235);
+              "
+            >
+              Add Contact
+            </button>
+          </div>
+
+          <div id="d1"></div>
+        </form>
+      </div>
+      <script>
+        function abc(e) {
+          e.preventDefault();
+
+          var name = document.sform.fullname.value;
+          var number = document.sform.number.value;
+          var email = document.sform.email.value;
+          var url = document.sform.url.value;
+
+          var card = document.createElement("div");
+          card.style.width = "200px";
+          card.style.minHeight = "200px";
+          card.style.border = "2px solid red";
+          card.style.marginLeft = "10px";
+          card.style.padding = "10px";
+          card.style.textAlign = "center";
+          card.style.marginBottom = "40px";
+          card.style.backgroundColor = "yellow";
+          
+
+          var image = document.createElement("img");
+          image.src = url;
+          image.style.width = "50px";
+          image.style.height = "50px";
+          image.style.margin = "5px";
+          image.style.borderRadius = "25px";
+          card.appendChild(image);
+
+          var keyName = document.createElement("h5");
+          keyName.innerHTML = "Name : ";
+          keyName.style.color = "red";
+
+          var cName = document.createElement("span");
+          cName.innerHTML = name;
+          cName.style.wordWrap = "break-word";
+          keyName.appendChild(cName);
+          card.appendChild(keyName);
+
+          var keyNumber = document.createElement("h5");
+          keyNumber.innerHTML = "Number : ";
+          keyNumber.style.color = "red";
+
+          var cNumber = document.createElement("span");
+          cNumber.innerHTML = number;
+          keyNumber.appendChild(cNumber);
+          card.appendChild(keyNumber);
+
+          var keyEmail = document.createElement("h5");
+          keyEmail.innerHTML = "Email : ";
+          keyEmail.style.color = "red";
+
+          var cEmail = document.createElement("span");
+          cEmail.innerHTML = email;
+          cEmail.style.display = "block";
+          cEmail.style.wordWrap = "break-word";
+          keyEmail.appendChild(cEmail);
+          card.appendChild(keyEmail);
+
+         var edit = document.createElement("button");
+         edit.innerHTML="Edit"
+         edit.onclick=abd;
+
+         function abd(e){
+         e.preventDefault();
+         var save = document.createElement("button")
+         save.innerHTML="Save Contact"
+         document.getElementById("d1").appendChild(save)
+        }
+        card.appendChild(edit);
+
+
+
+          document.getElementById("d1").appendChild(card);
+        }
+       
+      </script>
+    </body>
+  </html>

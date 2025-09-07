@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: Arial;">
+<div style="display: flex;justify-content: center;">
+    <div style="text-align: center;border: 1px solid black;border-radius: 5px; width: 300px;height: 150px;background-color: rgb(232, 235, 238);" >
+        <h1>Counter : <span id="d1"></span></h1>
+        <div style="display: flex;justify-content: space-evenly;">
+            <button onmousedown="inc()" onmouseup="stop()" style="height: 40px;border-radius: 5px;border: none;background-color: rgb(54, 203, 54);font-weight: bold;color: white;">Increment</button>
+            <button onmousedown="dec()"  onmouseup="stop()" style="height: 40px;border-radius: 5px;border: none;background-color: rgb(235, 60, 60);font-weight: bold;color: white;">Decrement</button>
+            <button style="height: 40px;border-radius: 5px;background-color: white;border: none;font-weight: bold;background-color: rgb(32, 127, 209);color: white;" onclick="reset()">Reset</button>
+        </div> 
+    </div>
+</div>
+</body>
+<script>
+   var count = 0;
+   var update;
+   document.getElementById("d1").innerHTML=count;
+   function updateDisplay(){
+   document.getElementById("d1").innerHTML=count;
+   }
+   
+   function inc(){
+   update = setInterval(function(){
+   count++;
+   updateDisplay();
+   },100)
+   }
+
+   function stop(){
+   clearInterval(update)
+   }
+   
+   function dec(){
+   update = setInterval(function(){
+   count--;
+   updateDisplay();
+   },100)                           
+   }
+
+   function stop(){
+   clearInterval(update)
+   }
+ 
+   function reset(){
+   count=0
+   document.getElementById("d1").innerHTML=count;
+   }
+
+</script>
+</html>

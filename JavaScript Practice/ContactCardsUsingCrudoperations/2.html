@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="font-family: Arial, Helvetica, sans-serif">
+   <h1 style="text-align: center">
+      Add Contact Cards with CRUD operations,sorting and filtering
+    </h1>
+    <div
+      style="display: flex; justify-content: center; width: 50%; margin: auto"
+    >
+      <form name="regForm" onsubmit="abc(event)">
+        Name: <input type="text" name="firstname" /><br /><br />
+        Number: <input type="number" name="number" /><br /><br />
+        Email: <input type="email" name="emailId" /><br /><br />
+        Image: <input type="file" name="imgFile" /><br /><br />
+        <button
+          style="color: white; background-color: rgb(55, 108, 232); width: 90%;border: none;"
+          id="d3"
+        >
+          Add Contact
+        </button>
+        <button
+          id="d4"
+          type="button"
+          style="
+            display: none;
+            color: white;
+            background-color: rgb(55, 108, 232);
+            width: 90%;border: none;
+          "          
+          onclick="update()"
+        >
+          Update
+        </button>
+      </form>
+    </div>
+    <br /><br />
+    <div id="d1" style="width: 80%; margin: auto"></div>
+<script>
+
+function abc(e){ 
+
+var userDetails = {};
+var employees = []
+
+
+e.preventDefault();
+
+var myform = new FormData(e.target)
+
+for(var k of myform.entries()){
+userDetails[k[0]] = k[1]
+}
+employees.push(userDetails);
+
+genTable();
+
+ function genTable(){
+document.getElementById("d1").innerHTML=""
+employees.forEach(function(el,i){
+
+var card = document.createElement("div");
+          card.style.width = "380px";
+          card.style.minHeight = "220px";
+          card.style.border = "2px solid red";
+          card.style.marginLeft = "10px";
+          card.style.padding = "px";
+          card.style.textAlign = "center";
+          card.style.marginBottom = "10px";
+          card.style.backgroundColor = "yellow";
+          card.style.position = "relative";
+ var deleteBtn = document.createElement("button");
+          deleteBtn.innerHTML = "X";
+          deleteBtn.style.border = "none";
+          deleteBtn.style.color = "red";
+          deleteBtn.style.backgroundColor = "yellow";
+          deleteBtn.style.fontWeight = "bold";
+          deleteBtn.style.fontSize = "15px";
+          deleteBtn.style.cursor = "pointer";
+          deleteBtn.style.position = "absolute";
+          deleteBtn.style.top = "5px";
+          deleteBtn.style.right = "5px";
+          deleteBtn.onclick = function () {
+            employees.splice(i, 1);
+           genTable()
+          };
+          card.appendChild(deleteBtn);
+
+
+          let keyImg = document.createElement("img");
+          keyImg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuL2u4TltXKfHJzKOnusYVbjgiCa2LMkNj1Q&s";
+          keyImg.style.width = "60px";
+          keyImg.style.height = "60px";
+          keyImg.style.margin = "5px";
+          keyImg.style.borderRadius = "30px"; 
+          card.appendChild(keyImg);
+
+          let keyName = document.createElement("p");
+          keyName.innerHTML = "Name : " + el.firstname;
+          card.appendChild(keyName);
+
+          let keyNumber = document.createElement("p");
+          keyNumber.innerHTML = "Number : " + el.number;
+          card.appendChild(keyNumber);
+
+          let keyEmail = document.createElement("p");
+          keyEmail.innerHTML = "Email : " + el.emailId;
+          card.appendChild(keyEmail);
+
+             
+
+ document.getElementById("d1").appendChild(card);
+})
+ }
+
+
+}
+
+
+
+
+</script>
+</body>
+</html>

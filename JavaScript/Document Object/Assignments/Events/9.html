@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="font-family: Arial;">
+    <div style="display: flex;justify-content: center;"><div id="d1" style="border: 2px solid black; width: 100px; height: 100px;"></div></div>
+    <br>
+    <div style="display: flex;justify-content: center;">
+        <button id="d2" style="background-color: rgb(213, 174, 16);margin-right: 5px;" onclick="on()">ON</button>
+        <button id="d3" style="background-color: rgb(213, 174, 16);" onclick="off()">OFF</button>
+    </div>
+    <script>
+   function on(){
+   document.getElementById("d2").style.backgroundColor="red"
+      document.getElementById("d3").style.backgroundColor=""
+   document.getElementById("d1").style.backgroundColor="yellow"
+   }    
+   function off(){
+     document.getElementById("d3").style.backgroundColor="red"
+       document.getElementById("d2").style.backgroundColor=""
+   document.getElementById("d1").style.backgroundColor=""
+   }    
+     
+  
+
+
+
+
+
+    </script>
+  </body>
+</html>

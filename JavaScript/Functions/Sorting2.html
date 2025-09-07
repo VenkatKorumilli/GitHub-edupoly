@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function sort(ar) {
+        for (var i = 0; i <= ar.length - 2; i++) {
+          for (var j = 1; j <= ar.length - 1; j++) {
+            if (ar[j - 1] > ar[j]) {
+              var temp = ar[j - 1];
+              ar[j - 1] = ar[j];
+              ar[j] = temp;
+            }
+          }
+        }
+        return ar;
+      }
+
+      var a = [10, 4, 56, 77, 25, 35, 89, 52, 55];
+      var br = [12, 34, 75, 88, 45];
+
+      var cr = sort(a);
+      var dr = sort(br);
+      console.log(cr);
+      console.log(dr);
+    </script>
+  </body>
+</html>

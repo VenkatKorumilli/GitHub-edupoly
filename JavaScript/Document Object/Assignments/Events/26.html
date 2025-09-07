@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<form name="sform" onsubmit="abc(event)">
+    <table border="2">
+        <tbody>
+            <tr>
+                <td>Firstname</td>
+                <td><input type="text"><br>
+                <div id="d1" ><span style="color: red;">please enter firstname</span></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Lastname</td>
+                <td><input type="text"><br>
+                <div id="d2" ><span class="d1" style="color: red;">please enter lastname</span></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Date of Birth:</td>
+                <td><input type="date"><br>
+                <div id="d3" ><span style="color: red;">please select your dob</span></div>
+                </td>
+            </tr>   
+            <tr>
+                <td>Gender</td>
+                <td>
+                    <input type="radio" name="gender" value="male">Male
+                    <input type="radio" name="gender" value="male">Female
+                    <input type="radio" name="gender" value="male">Others<br>
+                    <div id="d4"><span style="color: red;">please select your gender</span></div>
+                </td>
+            </tr>
+            <tr>
+                <td>Technologies</td>
+                <td>
+                    <input type="checkbox" name="Technologies" value="html">html
+                    <input type="checkbox" name="Technologies" value="css">css
+                    <input type="checkbox" name="Technologies" value="bootstrap">bootstrap
+                    <input type="checkbox" name="Technologies" value="react">react
+                    <input type="checkbox" name="Technologies" value="java">java
+                </td>
+            </tr>
+            <tr>
+                <td>Country</td>
+                <td> <select name="country">
+                    <option value="india">India</option>
+                    <option value="America">America</option>
+                    <option value="UK">UK</option>
+                    <option value="Australia">Australia</option>
+                </select></td>
+            </tr>
+            <tr>
+                <td>Comments :</td>
+                <td><textarea name="comment"></textarea></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;"><button>Save</button></td>
+            </tr>
+        </tbody>
+    </table>
+</form>
+<ul id="d5"></ul>
+<script>
+
+function abc(e){
+e.preventDefault();
+
+var myform = new FormData(e.target)
+                                  
+var keys = {}
+var ar = [];
+
+for(var k of myform.keys()){
+keys[k] = myform.getAll(k)
+}
+
+ar.push(keys)
+
+
+var nli = document.createElement("li")
+nli.innerHTML=JSON.stringify(ar)
+nli.style.listStyle="none"
+document.getElementById("d5").appendChild(nli)
+document.getElementById("d1").innerHTML=""
+document.getElementById("d2").innerHTML=""
+document.getElementById("d3").innerHTML=""
+document.getElementById("d4").innerHTML=""
+
+
+
+}
+
+
+</script>
+</body>
+</html>

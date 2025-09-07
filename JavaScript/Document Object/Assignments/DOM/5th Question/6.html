@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take an array of image urls and display the images in browser</title>
+</head>
+<body>
+<div id="d1"></div>
+<script>
+var ar = ["https://www.hindustantimes.com/ht-img/img/2025/03/09/550x309/Emirates-Cricket-Champions-Trophy-335_1741545278808_1741545285686.jpg",
+         "https://images.indianexpress.com/2022/08/virat-kohli-rohit-sharma.jpg",
+         "https://i.pinimg.com/736x/06/6b/5a/066b5a4d1510f72124f16e62065f9816.jpg"
+]
+ar.forEach(function(im){
+nimg = document.createElement("img")
+nimg.src=im;
+nimg.style.width="200px"
+nimg.style.margin="20px"
+document.getElementById("d1").appendChild(nimg);
+})
+</script>
+</body>
+</html>

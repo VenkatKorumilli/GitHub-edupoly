@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a function which can display the factorial of a number</title>
+</head>
+<body>
+<script>
+function factorial(a){
+
+    var fact = 1;
+    for(var i = a;i>=1;i--){
+    fact = fact * i;
+    }
+    return fact;
+}
+
+var a = +prompt();
+var res = factorial(a)
+console.log(res)
+
+</script>
+</body>
+</html>

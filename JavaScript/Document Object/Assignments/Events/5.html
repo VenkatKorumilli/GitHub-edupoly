@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<h1 style="text-align: center;font-family: Arial;color: red;">Toggle button to show true/false</h1>
+<div style="display: flex;justify-content: center;align-items: center;">
+    <button id="d1" style="display: inline-block;width: 80px;height: 30px;margin-right: 10px;background-color: rgb(233, 179, 53);font-size: 15px;border: none;" onclick="abc()">Toggle</button>
+    <p id="d2" style="display: inline-block;color: red;font-size: 20px;"></p>  
+</div>
+<script>
+var a = false;
+document.getElementById("d2").innerHTML= a;
+function abc(){
+a=!a
+document.getElementById("d2").innerHTML=a;
+}
+</script> 
+</body>
+</html>

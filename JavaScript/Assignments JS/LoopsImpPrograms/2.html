@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a program to check a given number is palindrome number or not</title>
+</head>
+<body>
+<script>
+var a = +prompt();
+var rev = 0;
+var r;
+var temp = a;
+while(a!=0){
+r = a % 10
+rev = (rev*10)+r
+a = parseInt(a/10)
+}
+
+if(rev==temp){
+console.log(temp + " is a Palindrome")
+}
+else{
+console.log(temp+ " is not a Palindrome")
+}
+</script>
+</body>
+</html>

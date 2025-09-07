@@ -1,0 +1,30 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+    <script>
+    function mul(a,b,cb){
+    if(isNaN(a)||(isNaN(b))){
+    cb("args Invalid",null)
+    }
+    else{
+    cb(null,a*b);
+    }
+    }   
+    
+    mul(5,"Venkat",function(err,res){
+    if(err){
+    console.log(err)
+    }
+    else{
+    console.log(res)
+    }
+    })
+
+    </script>
+    </body>
+    </html>

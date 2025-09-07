@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form onsubmit="abc(event)" name="sform">
+        <input name="inp"/><br><br>
+        <input type="radio" name="gender" value="Male">Male
+        <input type="radio" name="gender" value="Female">Female
+        <input type="radio" name="gender" value="Others">Others
+        <br><br>
+        <input type="checkbox" name="tech" value="ReactJs">ReactJs
+        <input type="checkbox" name="tech" value="NodeJs">NodeJs
+        <input type="checkbox" name="tech" value="AngularJs">AngularJs
+        <input type="checkbox" name="tech" value="VueJs">VueJs
+        <br><br>
+        <button>Whats is the Value</button>
+    </form>
+<script>
+
+function abc(e){
+e.preventDefault();
+var myform = new FormData(e.target)
+var keys = {}
+
+for(var k in myform.keys()){
+keys[k] = ""
+}
+
+for(var k in keys){
+console.log(myform.getAll('inp'))
+console.log(myform.getAll('gender'))
+console.log(myform.getAll('tech'))
+}
+
+}
+
+
+// function abc(e){
+// e.preventDefault();
+// var myform = new FormData(e.target)
+
+
+// for(var key of myform.keys()){
+// console.log(`${key}:`,myform.getAll(key))
+// }
+// }
+
+
+
+</script>
+</body>
+</html>
